@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matsapayev Bekzod — Shaxsiy Portfolio</title>
+  <meta name="description" content="Matsapayev Bekzod Dilshod o'g'li — Axborot tizimlari va texnologiyalari yo'nalishi talabasi shaxsiy portfoliosi." />
+
+  <!-- Google Fonts: Outfit + Playfair Display + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="sidebar-open">
+  <!-- Ambient Aurora Background -->
+  <div class="aurora aurora-gold" aria-hidden="true"></div>
+  <div class="aurora aurora-emerald" aria-hidden="true"></div>
+  <div class="bg-dots" aria-hidden="true"></div>
+
+  <!-- Sidebar Backdrop (mobile) -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <!-- Collapsible Left Sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="Chap navigatsiya paneli">
+    <div class="sidebar-header">
+      <a href="#home" class="brand" aria-label="Bosh sahifa">
+        <span class="brand-mark">B</span>
+        <span class="brand-text">Bekzod<span class="brand-accent">.uz</span></span>
+      </a>
+      <button class="icon-btn sidebar-close-btn" id="sidebarCloseBtn" aria-label="Panelni yopish" title="Panelni yopish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sidebar-label">BO'LIMLAR</div>
+
+    <nav class="sidebar-nav" aria-label="Asosiy panellar">
+      <a href="#home" class="sidebar-link active" data-section="home">
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </span>
+        <span>Bosh sahifa</span>
+      </a>
+
+      <a href="#about" class="sidebar-link" data-section="about">
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </span>
+        <span>Men haqimda</span>
+      </a>
+
+      <a href="#interests" class="sidebar-link" data-section="interests">
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </span>
+        <span>Qiziqishlarim</span>
+      </a>
+
+      <a href="#motto" class="sidebar-link" data-section="motto">
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L15 8l6 1-4.5 4.2L17.8 20 12 16.8 6.2 20l1.3-6.8L3 9l6-1 3-6z"></path>
+          </svg>
+        </span>
+        <span>Hayotiy shior</span>
+      </a>
+
+      <a href="#contact" class="sidebar-link" data-section="contact">
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </span>
+        <span>Aloqa</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-status">
+        <span class="pulse-dot"></span>
+        <span>241-ATT • 3-kurs</span>
+      </div>
+      <p class="sidebar-copy">© <span id="sidebarYear"></span> Matsapayev Bekzod</p>
+    </div>
+  </aside>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Panelni ochish yoki yopish" aria-expanded="true" title="Panelni ochish / yopish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="15" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="topbar-breadcrumb">
+        <span class="crumb-dot"></span>
+        <span class="topbar-title" id="topbarTitle">Bosh sahifa</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Mavzuni almashtirish" title="Yorug'/Qorong'i rejim">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <!-- Top-Right Corner Profile Button -->
+      <button class="profile-corner-btn" id="profileCornerBtn" aria-label="Profilni ko'rish" title="Profil">
+        <span class="profile-corner-label">Profil</span>
+        <img src="profile.jpg" alt="Matsapayev Bekzod profil rasmi" class="profile-corner-avatar" />
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Shell -->
+  <div class="app-shell">
+    <main class="main-content">
+
+      <!-- 1. Bosh sahifa -->
+      <section class="hero section" id="home">
+        <div class="container hero-layout">
+          <div class="hero-left reveal">
+            <div class="hero-pill">
+              <span class="pulse-dot"></span>
+              TDIU To'rtko'l fakulteti • 3-kurs talabasi
+            </div>
+
+            <h1 class="hero-title">
+              Matsapayev <span class="gold-gradient">Bekzod</span><br />
+              Dilshod o'g'li
+            </h1>
+
+            <p class="hero-typing">
+              <span class="mono-arrow">→</span>
+              <span id="typedRole">Axborot tizimlari va texnologiyalari</span><span class="cursor" aria-hidden="true">_</span>
+            </p>
+
+            <p class="hero-lead">
+              Toshkent davlat iqtisodiyot universiteti To'rtko'l fakulteti 3-kurs talabasiman. Aniq fanlar, mantiqiy masalalar va zamonaviy axborot texnologiyalari orqali doimiy o'sishga intilaman.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#about" class="btn btn-gold">
+                Men haqimda
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#interests" class="btn btn-outline">Qiziqishlarim</a>
+              <a href="#contact" class="btn btn-ghost">Aloqa</a>
+            </div>
+          </div>
+
+          <div class="hero-right reveal">
+            <div class="spotlight-card">
+              <div class="spotlight-top">
+                <img src="profile.jpg" alt="Matsapayev Bekzod" class="spotlight-avatar" />
+                <div>
+                  <span class="spotlight-tag">SHAXSIY KARTA</span>
+                  <h2>Bekzod Matsapayev</h2>
+                  <p>241-ATT • 3-kurs</p>
+                </div>
+              </div>
+
+              <div class="spotlight-stats">
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Yo'nalish</span>
+                  <strong>Axborot tizimlari</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Sevimli fanlar</span>
+                  <strong>Matematika &amp; Fizika</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Manzil</span>
+                  <strong>Ellikqal'a, Barhayot</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Tug'ilgan yil</span>
+                  <strong>2006-yil 27-avgust</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Men haqimda -->
+      <section class="about section" id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">01 / MEN HAQIMDA</span>
+            <h2 class="section-title">Biografiya va ta'lim</h2>
+          </div>
+
+          <div class="bento-about">
+            <div class="card bio-feature reveal">
+              <div class="card-accent-line"></div>
+              <p class="bio-text">
+                Men <strong>Matsapayev Bekzod Dilshod o'g'li</strong>, 2006-yil 27-avgustda Ellikqal'a tumani Barhayot mahallasida tug'ilganman. Hozirgi kunda Toshkent davlat iqtisodiyot universiteti To'rtko'l fakulteti 3-kurs talabasiman. Yo'nalishim — <strong>Axborot tizimlari va texnologiyalari</strong>.
+              </p>
+
+              <div class="edu-badges">
+                <div class="edu-badge">
+                  <span class="edu-badge-title">Universitet</span>
+                  <span class="edu-badge-val">TDIU To'rtko'l fakulteti</span>
+                </div>
+                <div class="edu-badge">
+                  <span class="edu-badge-title">Bosqich &amp; Guruh</span>
+                  <span class="edu-badge-val">3-kurs • 241-ATT</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card details-card reveal">
+              <h3 class="card-title">Asosiy ma'lumotlar</h3>
+              <ul class="details-list">
+                <li>
+                  <span>F.I.Sh.</span>
+                  <strong>Matsapayev Bekzod Dilshod o'g'li</strong>
+                </li>
+                <li>
+                  <span>Tug'ilgan sana</span>
+                  <strong>2006-yil 27-avgust</strong>
+                </li>
+                <li>
+                  <span>Tug'ilgan joy</span>
+                  <strong>Ellikqal'a tumani, Barhayot mahallasi</strong>
+                </li>
+                <li>
+                  <span>OTM</span>
+                  <strong>TDIU To'rtko'l fakulteti</strong>
+                </li>
+                <li>
+                  <span>Yo'nalish</span>
+                  <strong>Axborot tizimlari va texnologiyalari</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Qiziqishlarim -->
+      <section class="interests section" id="interests">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">02 / QIZIQISHLARIM</span>
+            <h2 class="section-title">Aniq fanlar va mantiqiy masalalar</h2>
+            <p class="section-desc">
+              Matematika va Fizika fanlarida misol yechishga qiziqaman. Murakkab masalalarga chiroyli va aniq yechim topish menga zavq bag'ishlaydi.
+            </p>
+          </div>
+
+          <div class="interests-grid">
+            <article class="card interest-card math-card reveal">
+              <div class="interest-symbol" aria-hidden="true">∑ ∫ π</div>
+              <div class="interest-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </div>
+              <h3>Matematika</h3>
+              <p>
+                Matematika fanida turli darajadagi algebraik, geometrik va mantiqiy misollarni yechishga qiziqaman. Bu menga tahliliy fikrlash va algoritmik yondashuvni kuchaytirishga yordam beradi.
+              </p>
+              <div class="interest-tags">
+                <span>Algebra</span>
+                <span>Mantiq</span>
+                <span>Misol yechish</span>
+              </div>
+            </article>
+
+            <article class="card interest-card physics-card reveal">
+              <div class="interest-symbol" aria-hidden="true">E = mc²</div>
+              <div class="interest-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                  <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(30 12 12)"></ellipse>
+                  <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)"></ellipse>
+                </svg>
+              </div>
+              <h3>Fizika</h3>
+              <p>
+                Fizika qonuniyatlarini tushunish va ularga oid masalalarni yechish menga katta qiziqish uyg'otadi. Tabiat hodisalarini formulalar orqali tahlil qilishni yaxshi ko'raman.
+              </p>
+              <div class="interest-tags">
+                <span>Mexanika</span>
+                <span>Formulalar</span>
+                <span>Masala yechish</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Hayotiy shior -->
+      <section class="motto section" id="motto">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">03 / HAYOTIY SHIOR</span>
+            <h2 class="section-title">Meni oldinga undovchi kuch</h2>
+          </div>
+
+          <div class="motto-showcase reveal">
+            <div class="motto-quote-mark" aria-hidden="true">“</div>
+            <blockquote class="motto-text">
+              Ular erisholmaysan deb o'ylaydi, sen esa allaqachon erishgansan.
+            </blockquote>
+            <div class="motto-divider"></div>
+            <p class="motto-author">— Matsapayev Bekzod</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Aloqa -->
+      <section class="contact section" id="contact">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">04 / ALOQA</span>
+            <h2 class="section-title">Men bilan bog'lanish</h2>
+            <p class="section-desc">Savol, taklif yoki hamkorlik bo'yicha istalgan qulay usulda murojaat qilishingiz mumkin.</p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="card contact-card reveal">
+              <h3 class="card-title">Kontaktlar</h3>
+              <p class="contact-sub">Email, telefon yoki ijtimoiy tarmoqlar orqali bog'laning.</p>
+
+              <div class="contact-methods">
+                <div class="contact-method">
+                  <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </div>
+                  <div class="method-content">
+                    <span class="method-label">Email</span>
+                    <div class="method-row">
+                      <a href="mailto:matsapayevbekzod@gmail.com" class="method-value">matsapayevbekzod@gmail.com</a>
+                      <button class="copy-btn" data-copy="matsapayevbekzod@gmail.com" title="Emailni nusxalash" aria-label="Emailni nusxalash">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="contact-method">
+                  <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </div>
+                  <div class="method-content">
+                    <span class="method-label">Telefon raqam</span>
+                    <div class="method-row">
+                      <a href="tel:+998886543006" class="method-value">+998 88 654 30 06</a>
+                      <button class="copy-btn" data-copy="88 654 30 06" title="Raqamni nusxalash" aria-label="Raqamni nusxalash">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="contact-method">
+                  <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div class="method-content">
+                    <span class="method-label">Manzil</span>
+                    <span class="method-value">Ellikqal'a tumani, Barhayot mahallasi</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="social-links">
+                <a href="https://t.me/matsapayev_2708" target="_blank" rel="noopener noreferrer" class="social-pill telegram" aria-label="Telegram">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                  </svg>
+                  <span>Telegram: @matsapayev_2708</span>
+                </a>
+
+                <a href="https://www.instagram.com/matsapayev_bekzod_2708?utm_source=qr&amp;avpt=bzh0ejdybDIwcmZr" target="_blank" rel="noopener noreferrer" class="social-pill instagram" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+                  </svg>
+                  <span>Instagram: @matsapayev_bekzod_2708</span>
+                </a>
+              </div>
+            </div>
+
+            <form class="card contact-form reveal" id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Ismingiz</label>
+                  <input type="text" id="name" name="name" placeholder="Ismingizni kiriting" required />
+                  <span class="field-error" id="nameError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email manzilingiz</label>
+                  <input type="email" id="email" name="email" placeholder="example@gmail.com" required />
+                  <span class="field-error" id="emailError"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Mavzu</label>
+                <input type="text" id="subject" name="subject" placeholder="Xabar mavzusi" required />
+                <span class="field-error" id="subjectError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Xabaringiz</label>
+                <textarea id="message" name="message" rows="5" placeholder="Xabaringizni shu yerga yozing..." required></textarea>
+                <span class="field-error" id="messageError"></span>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-full">
+                Xabar yuborish
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">© <span id="currentYear"></span> Matsapayev Bekzod Dilshod o'g'li. Barcha huquqlar himoyalangan.</p>
+        <a href="#home" class="back-to-top">Yuqoriga ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Corner Welcome Quote Widget (bottom-right) -->
+  <aside class="corner-quote" id="cornerQuote" aria-label="Kun iqtibosi">
+    <div class="corner-quote-header">
+      <span class="corner-quote-badge">✦ Iqtibos</span>
+      <button class="corner-quote-close" id="cornerQuoteClose" aria-label="Iqtibosni yashirish" title="Yashirish">&times;</button>
+    </div>
+    <p class="corner-quote-en">“Never stop learning, never stop growing.”</p>
+    <p class="corner-quote-uz">
+      <strong>Ma'nosi:</strong> — O‘rganishdan hech qachon to‘xtama, rivojlanishdan hech qachon ortda qolma.
+    </p>
+  </aside>
+
+  <!-- Floating Reopen Button when quote is minimized -->
+  <button class="quote-reopen-btn" id="quoteReopenBtn" aria-label="Iqtibosni ko'rsatish" title="Iqtibosni ko'rsatish">
+    ✦ Iqtibos
+  </button>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profileModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="profileModalClose" aria-label="Yopish">&times;</button>
+      <div class="profile-modal-content">
+        <img src="profile.jpg" alt="Matsapayev Bekzod" class="profile-modal-avatar" />
+        <span class="profile-modal-badge">Profil</span>
+        <h3 id="profileModalTitle">Matsapayev Bekzod Dilshod o'g'li</h3>
+        <p class="profile-modal-sub">241-ATT • 3-kurs talabasi</p>
+        <div class="profile-modal-details">
+          <div class="profile-detail-row">
+            <span>OTM:</span>
+            <strong>TDIU To'rtko'l fakulteti</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Yo'nalish:</span>
+            <strong>Axborot tizimlari va texnologiyalari</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Email:</span>
+            <strong>matsapayevbekzod@gmail.com</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Telefon:</span>
+            <strong>+998 88 654 30 06</strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Telegram:</span>
+            <strong><a href="https://t.me/matsapayev_2708" target="_blank" rel="noopener noreferrer">@matsapayev_2708</a></strong>
+          </div>
+          <div class="profile-detail-row">
+            <span>Instagram:</span>
+            <strong><a href="https://www.instagram.com/matsapayev_bekzod_2708?utm_source=qr&amp;avpt=bzh0ejdybDIwcmZr" target="_blank" rel="noopener noreferrer">@matsapayev_bekzod_2708</a></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
